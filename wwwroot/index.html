@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اختبار قدرات OpenSearch — قاعدة المعرفة العربية</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>🔎 اختبار قدرات وحدود OpenSearch — قاعدة المعرفة العربية</h1>
+    <a href="/swagger" target="_blank" class="swagger-link">فتح Swagger ↗</a>
+  </header>
+
+  <main class="container">
+    <!-- لوحة الإدارة والفهرسة -->
+    <section class="panel">
+      <h2>⚙️ لوحة الإدارة والفهرسة</h2>
+      <div class="admin-grid">
+        <button id="btn-create-index" class="btn">1) إنشاء الفهرس</button>
+        <button id="btn-create-pipeline" class="btn">2) إنشاء Hybrid Pipeline</button>
+        <div class="sync-controls">
+          <label>حجم الدفعة (batch)
+            <input type="number" id="batch-size" value="25" min="1" />
+          </label>
+          <label>حد أقصى للسجلات (اختياري)
+            <input type="number" id="max-records" placeholder="الكل" min="1" />
+          </label>
+          <button id="btn-sync" class="btn primary">3) مزامنة من SQL Server</button>
+        </div>
+        <button id="btn-status" class="btn">تحديث الحالة</button>
+        <button id="btn-delete-index" class="btn danger">حذف الفهرس</button>
+      </div>
+      <div id="admin-log" class="log-box" aria-live="polite"></div>
+    </section>
+
+    <!-- لوحة البحث -->
+    <section class="panel">
+      <h2>🔍 تجربة البحث</h2>
+      <div class="search-controls">
+        <input type="text" id="search-input" placeholder="اكتب استعلام البحث بالعربي..." />
+        <select id="search-type">
+          <option value="fulltext">نصي (BM25)</option>
+          <option value="semantic">دلالي (Semantic / kNN)</option>
+          <option value="hybrid">هجين (Hybrid)</option>
+          <option value="fuzzy">ضبابي (Fuzzy)</option>
+          <option value="autocomplete">إكمال تلقائي (Autocomplete)</option>
+        </select>
+        <input type="number" id="search-size" value="10" min="1" max="50" title="عدد النتائج" />
+        <button id="btn-search" class="btn primary">بحث</button>
+      </div>
+      <div id="search-meta" class="search-meta"></div>
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <footer>
+    مشروع تجريبي — ASP.NET Core + OpenSearch + Ollama (bge-m3) + SQL Server
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
